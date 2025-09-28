@@ -1,3 +1,9 @@
+'''
+Script to create sub-tasks in Jira under a specified parent issue.
+
+Author: Tariq Imtinan
+Date: 2024-06-20
+'''
 import os
 import requests
 from requests.auth import HTTPBasicAuth
@@ -20,13 +26,8 @@ subtasks = [
 '''
 subtasks = []
 
-bookStart = 9
-bookEnd = 250
-dailyTarget = 3
-touchedBookEnd = False
-
 # --- Jira API endpoint ---
-url = f"https://{JIRA_DOMAIN}/rest/api/3/issue"
+URL = f"https://{JIRA_DOMAIN}/rest/api/3/issue"
 
 # Auth
 auth = HTTPBasicAuth(EMAIL, API_TOKEN)
@@ -66,7 +67,7 @@ for subtask in subtasks:
         }
     }
 
-    response = requests.post(url, json=payload, headers=headers, auth=auth)
+    response = requests.post(URL, json=payload, headers=headers, auth=auth, timeout=10)
 
     if response.status_code == 201:
         issue_key = response.json().get("key")
